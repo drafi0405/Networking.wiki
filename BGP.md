@@ -26,7 +26,33 @@ As a BGP peer session is forming, it will pass through several states. This proc
 * **Active** – BGP attempts to initiate a TCP connection with the remote peer. If successful, an OPEN message is sent. If unsuccessful, BGP will wait for a ConnectRetry timer to expire, and place the session back in a Connect State.
 * **OpenSent** – BGP has both established the TCP connection and sent an OPEN Message, and is awaiting a reply OPEN Message. Once it receives a reply OPEN Message, the BGP peer will send a KEEPALIVE message.
 * **OpenConfirm** – BGP listens for a reply KEEPALIVE message.
+***
+
 * **Established** – the BGP peer session is fully established. UPDATE messages containing routing information will now be sent.
  
+5. ## Configure BGP neighbours:
+![Screenshot 2024-08-19 115817](https://github.com/user-attachments/assets/5d529d70-259a-4b2b-bbd0-38537e7b122f)
+The first step in configuring BGP is to enable the BGP process, and specify the router’s Autonomous System (AS):
+`RouterB(config)# router bgp 100`
 
+RouterB is now a member of AS 100. Next, neighbor relationships must beestablished. To configure a neighbor relationship with a router in the same AS (iBGP Peer):
 
+`RouterB(config)# router bgp 100` 
+`RouterB(config-router)# neighbor 10.1.1.1 remote-as 100`
+
+To configure a neighbor relationship with a router in a separate AS (eBGPPeer):
+
+`RouterB(config)# router bgp 100` 
+`RouterB(config-router)# neighbor 172.16.1.2 remote-as 900`
+
+Notice that the syntax is the same, and that the remote-as argument is always used, regardless if the peering is iBGP or eBGP.
+For stability purposes, the source interface used to generate updates to a particular neighbor can be specified:
+`RouterB(config)# router bgp 100` 
+`RouterB(config-router)# neighbor 172.16.1.2 update-source lo0`
+
+RouterC must then point to RouterB’s loopback (assume the address is1.1.1.1/24) in its neighbor statement:
+
+`RouterC(config)# router bgp 900` 
+`RouterC(config-router)# neighbor 1.1.1.1 remote-as 100`
+
+RouterC must have a route to RouterB’s loopback in its routing table
