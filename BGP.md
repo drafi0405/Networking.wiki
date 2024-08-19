@@ -12,7 +12,7 @@ BGP must form either iBGP(with in AS) or eBGP(across ASs) neighbourship with its
 By default, BGP assumes that eBGP peers are a maximum of one hop away. This restriction can be bypassed using ebgp-multihop option in neighbour commands.
 Administrative Distance for the routes learned for iBGP is 20 and for eBGP is 200
 
-1. ## BGP Peers Messages:
+4. ## BGP Peers Messages:
 BGP forms its peer relationships through a series of messages. First, an **OPEN** message is sent between peers to initiate the session. The OPEN message contains several parameters:
 * BGP Version – must be the same between BGP peers
 * Local AS Number
