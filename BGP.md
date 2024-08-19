@@ -98,6 +98,7 @@ BGP require iBGP peers are fully meshed, Route reflector bypass this rule, sotha
 
 **BGP Confederation**  
 Divide the large As into sub AS's.  
+![Screenshot 2024-08-19 142049](https://github.com/user-attachments/assets/043fa17a-5dac-489f-882d-654406033bf5)  
 Configuration is simple:  
 > `RouterB(config)# router bgp 888`  
 > `RouterB(config-router)# bgp confederation identifier 300`  
