@@ -36,8 +36,7 @@ The first step in configuring BGP is to enable the BGP process, and specify the 
 `RouterB(config)# router bgp 100`
 
 RouterB is now a member of AS 100. Next, neighbor relationships must beestablished. To configure a neighbor relationship with a router in the same AS (iBGP Peer):
-
-`RouterB(config)# router bgp 100` 
+`RouterB(config)# router bgp 100`
 `RouterB(config-router)# neighbor 10.1.1.1 remote-as 100`
 
 To configure a neighbor relationship with a router in a separate AS (eBGPPeer):
@@ -52,7 +51,15 @@ For stability purposes, the source interface used to generate updates to a parti
 
 RouterC must then point to RouterB’s loopback (assume the address is1.1.1.1/24) in its neighbor statement:
 
-`RouterC(config)# router bgp 900` 
+`RouterC(config)# router bgp 900`
 `RouterC(config-router)# neighbor 1.1.1.1 remote-as 100`
 
-RouterC must have a route to RouterB’s loopback in its routing table
+Remember though: by default, BGP assumes that external peers are exactly,one hop away. Using the loopback as a source interface puts RouterB two hops away from RouterC. Thus, the ebgp-multihop feature must be enabled:
+
+RouterC(config)# router bgp 900
+RouterC(config-router)# neighbor 1.1.1.1 ebgp-multihop 2
+
+The 2 indicates the number of hops to the eBGP peer. If left blank, the default is 255. To authenticate updates between two BGP peers:
+
+`RouterB(config)# router bgp 100`
+`RouterB(config-router)# neighbor 172.16.1.2 password CISCO  `
