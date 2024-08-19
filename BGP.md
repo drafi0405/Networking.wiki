@@ -7,5 +7,26 @@ BGP(Exterior Gateway Protocol) is "**Path Vector**" Routing protocol. It maintai
 * Multiple connections exists to the external AS's(such as internet) through the same provider, however with a separate routing policy.
 BGP's true benefit is in controlling how traffic enters to local AS, rather than how traffic exists
 
+3.## BGP peering:
+BGP must form either iBGP(with in AS) or eBGP(across ASs) neighbourship with its peers, once done each router will share its full routing table, after words only change in routing table get forwarded to peers.
+By default, BGP assumes that eBGP peers are a maximum of one hop away. This restriction can be bypassed using ebgp-multihop option in neighbour commands.
+Administrative Distance for the routes learned for iBGP is 20 and for eBGP is 200
+
+1. ## BGP Peers Messages:
+BGP forms its peer relationships through a series of messages. First, an **OPEN** message is sent between peers to initiate the session. The OPEN message contains several parameters:
+* BGP Version – must be the same between BGP peers
+* Local AS Number
+* BGP Router ID
+**KEEPALIVE** messages are sent periodically (**every 60 seconds by default**) to ensure that the remote peer is still available. If a router does not receive a KEEPALIVE from a peer for a Hold-time period (**by default, 180 seconds**),the router declares that peer dead.
+**UPDATE** messages are used to exchange routes between peers.Finally, **NOTIFICATION** messages are sent when there is a fatal error condition. If a NOTIFICATION message is sent, the BGP peer session is torn down and reset.
+
+As a BGP peer session is forming, it will pass through several states. This process is known as the BGP Finite-State Machine (FSM):
+* **Idle** – the initial BGP state
+* **Connect** - BGP waits for a TCP connection with the remote peer. If successful, an OPEN message is sent. If unsuccessful, the session is placed in an Active state.
+* **Active** – BGP attempts to initiate a TCP connection with the remote peer. If successful, an OPEN message is sent. If unsuccessful, BGP will wait for a ConnectRetry timer to expire, and place the session back in a Connect State.
+* **OpenSent** – BGP has both established the TCP connection and sent an OPEN Message, and is awaiting a reply OPEN Message. Once it receives a reply OPEN Message, the BGP peer will send a KEEPALIVE message.
+* **OpenConfirm** – BGP listens for a reply KEEPALIVE message.
+* **Established** – the BGP peer session is fully established. UPDATE messages containing routing information will now be sent.
+ 
 
 
