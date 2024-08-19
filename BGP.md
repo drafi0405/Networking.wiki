@@ -46,6 +46,7 @@ To configure a neighbor relationship with a router in a separate AS (eBGPPeer):
 
 Notice that the syntax is the same, and that the remote-as argument is always used, regardless if the peering is iBGP or eBGP.
 For stability purposes, the source interface used to generate updates to a particular neighbor can be specified:
+
 `RouterB(config)# router bgp 100` 
 `RouterB(config-router)# neighbor 172.16.1.2 update-source lo0`
 
@@ -63,3 +64,10 @@ The 2 indicates the number of hops to the eBGP peer. If left blank, the default 
 
 `RouterB(config)# router bgp 100`
 `RouterB(config-router)# neighbor 172.16.1.2 password CISCO  `
+
+**Configuring BGP Timers** To globally adjust the Keepalive and Hold-time timers for all neighbors:
+`RouterB(config)# router bgp 100`
+`RouterB(config-router)# timers bgp 30 90`
+The above command sets the Keepalive timer to 30 seconds, and the Holdtime timer to 90 seconds. If the configured Hold-time timers between two peers are different, the peer session will still be established, and the smallest timer value will be used.To adjust the timers for a specific neighbor (which overrides the global timer configuration): RouterB(config)# router bgp 100 RouterB(config-router)# neighbor 172.16.1.2 timers 30 90
+
+
