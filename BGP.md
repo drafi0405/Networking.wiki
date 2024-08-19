@@ -188,35 +188,9 @@ feature globally:
 To enable this feature on a per-interface basis:    
 > `Router(config)# int serial0/0   `
 > `Router(config-if)# ip bgp fast-external-fallover permit`   
-* To rest the BGP session of all neighbour 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+* To rest the BGP session of all neighbour      
+> `Router# clear ip bgp *`   
+* To force resend of routing updates with resetting the BGP sessions between neighbours    
+> `Router# clear ip bgp * soft`     
+* To view a summary of all BGP connections, including the total number of BGP routes and a concise list of neighbors:    
+> `Router# show ip bgp summary`
