@@ -26,8 +26,6 @@ As a BGP peer session is forming, it will pass through several states. This proc
 * **Active** – BGP attempts to initiate a TCP connection with the remote peer. If successful, an OPEN message is sent. If unsuccessful, BGP will wait for a ConnectRetry timer to expire, and place the session back in a Connect State.
 * **OpenSent** – BGP has both established the TCP connection and sent an OPEN Message, and is awaiting a reply OPEN Message. Once it receives a reply OPEN Message, the BGP peer will send a KEEPALIVE message.
 * **OpenConfirm** – BGP listens for a reply KEEPALIVE message.
-***
-
 * **Established** – the BGP peer session is fully established. UPDATE messages containing routing information will now be sent.
  
 5. ## BGP configuration:
@@ -75,4 +73,36 @@ To view the status of all BGP neighbors:
 ![Screenshot 2024-08-19 124610](https://github.com/user-attachments/assets/1d5a32a0-c7e7-4e1a-b17b-a1b9e3d3086d)  
 To view the status of a specific BGP neighbor:  
 > `RouterB# show ip bgp neighbors 172.16.1.2`
+
+**BGP Synchronisation:**  
+![Screenshot 2024-08-19 133030](https://github.com/user-attachments/assets/33defba3-7b56-4b71-94e2-218931212e0c)  
+Synchronisation feature enables to learn the external BGP routes by non-BGP routers(likely OSPF, EIGRP) and make sure that all routes learnt then only allow to forward to the route to RouterE(eBGP router) by RouterD sothat same route get advertise to external AS BGP routers like RouterE.  
+By default it is disabled.  
+To disable BGP synchronization:  
+> `RouterD(config)# router bgp 200  `
+> `RouterD(config-router)# no synchronization `  
+
+**Originating prefixes in BGP:**  
+* By using network command  
+`> > RouterB(config)# router bgp 100  `  
+`> > RouterB(config-router)# neighbor 172.16.1.2 remote-as 900  `  
+`> > RouterB(config-router)# network 10.5.0.0 mask 255.255.0.0`  
+![Screenshot 2024-08-19 135220](https://github.com/user-attachments/assets/a829bf99-b17c-4bc9-83ca-4206e0747190)  
+![Screenshot 2024-08-19 135327](https://github.com/user-attachments/assets/ea424c06-7ed4-4730-afe1-243fa5dadd3f)  
+* By using aggregate-address statements  
+* By redistributing an IGP into BGP  
+
+**BGP Route Reflector**  
+BGP require iBGP peers are fully meshed, Route reflector bypass this rule, sothat yield to fewer neighbours and less cpu usage and bandwidth.  
+![Screenshot 2024-08-19 140002](https://github.com/user-attachments/assets/4f56b858-e33c-4628-8d69-c1e08d51403a)
+
+**BGP Confederation**  
+Divide the large As into sub AS's.  
+Configuration is simple:  
+> `RouterB(config)# router bgp 888`  
+> `RouterB(config-router)# bgp confederation identifier 300`  
+> `RouterB(config-router)# bgp confederation peer 777`  
+> `RouterB(config-router)# neighbor 10.1.1.1 remote-as 777`  
+> `RouterB(config-router)# neighbor 172.16.1.2 remote-as 500`  
+
 
