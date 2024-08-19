@@ -7,7 +7,7 @@ BGP(Exterior Gateway Protocol) is "**Path Vector**" Routing protocol. It maintai
 * Multiple connections exists to the external AS's(such as internet) through the same provider, however with a separate routing policy.
 BGP's true benefit is in controlling how traffic enters to local AS, rather than how traffic exists
 
-3.## BGP peering:
+3. ## BGP peering:
 BGP must form either iBGP(with in AS) or eBGP(across ASs) neighbourship with its peers, once done each router will share its full routing table, after words only change in routing table get forwarded to peers.
 By default, BGP assumes that eBGP peers are a maximum of one hop away. This restriction can be bypassed using ebgp-multihop option in neighbour commands.
 Administrative Distance for the routes learned for iBGP is 20 and for eBGP is 200
