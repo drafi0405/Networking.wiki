@@ -31,43 +31,44 @@ As a BGP peer session is forming, it will pass through several states. This proc
 * **Established** – the BGP peer session is fully established. UPDATE messages containing routing information will now be sent.
  
 5. ## Configure BGP neighbours:
-![Screenshot 2024-08-19 115817](https://github.com/user-attachments/assets/5d529d70-259a-4b2b-bbd0-38537e7b122f)
-The first step in configuring BGP is to enable the BGP process, and specify the router’s Autonomous System (AS):
+![Screenshot 2024-08-19 115817](https://github.com/user-attachments/assets/5d529d70-259a-4b2b-bbd0-38537e7b122f)  
+The first step in configuring BGP is to enable the BGP process, and specify the router’s Autonomous System (AS):  
 `RouterB(config)# router bgp 100`
 
-RouterB is now a member of AS 100. Next, neighbor relationships must beestablished. To configure a neighbor relationship with a router in the same AS (iBGP Peer):
-`RouterB(config)# router bgp 100`
+RouterB is now a member of AS 100. Next, neighbor relationships must beestablished. To configure a neighbor relationship with a router in the same AS (iBGP Peer):  
+`RouterB(config)# router bgp 100`   
 `RouterB(config-router)# neighbor 10.1.1.1 remote-as 100`
 
-To configure a neighbor relationship with a router in a separate AS (eBGPPeer):
-
-`RouterB(config)# router bgp 100` 
+To configure a neighbor relationship with a router in a separate AS (eBGPPeer):  
+`RouterB(config)# router bgp 100`   
 `RouterB(config-router)# neighbor 172.16.1.2 remote-as 900`
 
 Notice that the syntax is the same, and that the remote-as argument is always used, regardless if the peering is iBGP or eBGP.
-For stability purposes, the source interface used to generate updates to a particular neighbor can be specified:
+For stability purposes, the source interface used to generate updates to a particular neighbor can be specified:  
+`RouterB(config)# router bgp 100`   
+`RouterB(config-router)# neighbor 172.16.1.2 update-source lo0`  
 
-`RouterB(config)# router bgp 100` 
-`RouterB(config-router)# neighbor 172.16.1.2 update-source lo0`
-
-RouterC must then point to RouterB’s loopback (assume the address is1.1.1.1/24) in its neighbor statement:
-
+RouterC must then point to RouterB’s loopback (assume the address is1.1.1.1/24) in its neighbor statement:    
 `RouterC(config)# router bgp 900`
 `RouterC(config-router)# neighbor 1.1.1.1 remote-as 100`
 
-Remember though: by default, BGP assumes that external peers are exactly,one hop away. Using the loopback as a source interface puts RouterB two hops away from RouterC. Thus, the ebgp-multihop feature must be enabled:
-
-RouterC(config)# router bgp 900
-RouterC(config-router)# neighbor 1.1.1.1 ebgp-multihop 2
-
-The 2 indicates the number of hops to the eBGP peer. If left blank, the default is 255. To authenticate updates between two BGP peers:
-
-`RouterB(config)# router bgp 100`
+Remember though: by default, BGP assumes that external peers are exactly,one hop away. Using the loopback as a source interface puts RouterB two hops away from RouterC. Thus, the ebgp-multihop feature must be enabled:  
+`RouterC(config)# router bgp 900  `
+`RouterC(config-router)# neighbor 1.1.1.1 ebgp-multihop 2`  
+The 2 indicates the number of hops to the eBGP peer. If left blank, the default is 255.  
+ 
+To authenticate updates between two BGP peers:  
+`RouterB(config)# router bgp 100`  
 `RouterB(config-router)# neighbor 172.16.1.2 password CISCO  `
 
-**Configuring BGP Timers** To globally adjust the Keepalive and Hold-time timers for all neighbors:
-`RouterB(config)# router bgp 100`
-`RouterB(config-router)# timers bgp 30 90`
-The above command sets the Keepalive timer to 30 seconds, and the Holdtime timer to 90 seconds. If the configured Hold-time timers between two peers are different, the peer session will still be established, and the smallest timer value will be used.To adjust the timers for a specific neighbor (which overrides the global timer configuration): RouterB(config)# router bgp 100 RouterB(config-router)# neighbor 172.16.1.2 timers 30 90
+**Configuring BGP Timers**   
+To globally adjust the Keepalive and Hold-time timers for all neighbors:  
+`RouterB(config)# router bgp 100`  
+`RouterB(config-router)# timers bgp 30 90`  
+The above command sets the Keepalive timer to 30 seconds, and the Holdtime timer to 90 seconds. If the configured Hold-time timers between two peers are different, the peer session will still be established, and the smallest timer value will be used.To adjust the timers for a specific neighbor (which overrides the global timer configuration):   
+`RouterB(config)# router bgp 100 `  
+`RouterB(config-router)# neighbor 172.16.1.2 timers 30 90`
+
+
 
 
