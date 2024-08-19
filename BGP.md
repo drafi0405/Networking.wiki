@@ -31,8 +31,8 @@ As a BGP peer session is forming, it will pass through several states. This proc
 * **Established** – the BGP peer session is fully established. UPDATE messages containing routing information will now be sent.
  
 5. ## BGP configuration:
-![Screenshot 2024-08-19 115817](https://github.com/user-attachments/assets/5d529d70-259a-4b2b-bbd0-38537e7b122f) 
-** Configure BGP neighbours **
+![Screenshot 2024-08-19 115817](https://github.com/user-attachments/assets/5d529d70-259a-4b2b-bbd0-38537e7b122f)   
+**Configure BGP neighbours:**
 The first step in configuring BGP is to enable the BGP process, and specify the router’s Autonomous System (AS):  
 > `RouterB(config)# router bgp 100`
 
@@ -62,14 +62,17 @@ To authenticate updates between two BGP peers:
 > `RouterB(config)# router bgp 100`  
 > `RouterB(config-router)# neighbor 172.16.1.2 password CISCO  `
 
-**Configuring BGP Timers**   
+**Configuring BGP Timers:**   
 To globally adjust the Keepalive and Hold-time timers for all neighbors:  
 > `RouterB(config)# router bgp 100`  
 > `RouterB(config-router)# timers bgp 30 90`  
 The above command sets the Keepalive timer to 30 seconds, and the Holdtime timer to 90 seconds. If the configured Hold-time timers between two peers are different, the peer session will still be established, and the smallest timer value will be used.To adjust the timers for a specific neighbor (which overrides the global timer configuration):   
 > `RouterB(config)# router bgp 100 `  
-> `RouterB(config-router)# neighbor 172.16.1.2 timers 30 90`
+> `RouterB(config-router)# neighbor 172.16.1.2 timers 30 90`  
 
-
-
+**Viewing BGP neighbours:**  
+To view the status of all BGP neighbors:  
+![Screenshot 2024-08-19 124610](https://github.com/user-attachments/assets/1d5a32a0-c7e7-4e1a-b17b-a1b9e3d3086d)  
+To view the status of a specific BGP neighbor:  
+> `RouterB# show ip bgp neighbors 172.16.1.2`
 
