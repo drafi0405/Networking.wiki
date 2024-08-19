@@ -162,12 +162,36 @@ When applying attributes,
 > > 2. No-Advertise: Prevents to advertise routes either iBGP nor eBGP     
 > > 3. Internet: Advertise routes outside of local AS    
 > > 4. Local AS: Prevents to advertise routes outside of AS to eBGP peers.   
-> ![Screenshot 2024-08-19 172848](https://github.com/user-attachments/assets/a42579a0-f90b-4f3a-909d-4cf102380428)   
+> ![Screenshot 2024-08-19 172848](https://github.com/user-attachments/assets/a42579a0-f90b-4f3a-909d-4cf102380428)      
+
+**6. 8. Route Summary:**    
+![Screenshot 2024-08-19 173540](https://github.com/user-attachments/assets/e7cbec61-f781-493a-b77a-a9912341ecd9)    
+
+7. ## BGP Route dampening:   
+Route dampening "suppresses" the routes that are flapping, minimising unnecessary convergence and updates. If route flaps it assigns a penalty default is 1000, once it got exceed, this route neither advise nor used locally.   
+![Screenshot 2024-08-19 174537](https://github.com/user-attachments/assets/a1a06a0e-90d6-4f53-9d52-e5c7adfcdf1a)    
+
+8. ## BGP Next-Hop-Self:    
+![Screenshot 2024-08-19 175423](https://github.com/user-attachments/assets/3ad3612b-97a9-477a-a9f9-4a33414e9267)    
+
+9. ## BGP Backdoor:     
+![Screenshot 2024-08-19 180054](https://github.com/user-attachments/assets/8deb65b3-8a72-437a-b3cf-e7d50488304b)   
+
+9. ## Misc. BGP commands:   
+* To restrict no. of routes received from BGP peer  
+> `Router(config)# router bgp 200    `
+> `Router(config-router)# neighbor 10.1.1.1 maximum-prefix 10000`     
+* To immediately reset an eBGP session if a link connecting two peers goes down, the bgp fast-external-fallover feature must be enabled. To enable this
+feature globally:    
+> `Router(config)# router bgp 200    `
+> `Router(config-router)# bgp fast-external-fallover `  
+To enable this feature on a per-interface basis:    
+> `Router(config)# int serial0/0   `
+> `Router(config-if)# ip bgp fast-external-fallover permit`   
+* To rest the BGP session of all neighbour 
 
 
 
-
-.
 
 
 
