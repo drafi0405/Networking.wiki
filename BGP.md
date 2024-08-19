@@ -20,7 +20,7 @@ BGP forms its peer relationships through a series of messages. First, an **OPEN*
 **KEEPALIVE** messages are sent periodically (**every 60 seconds by default**) to ensure that the remote peer is still available. If a router does not receive a KEEPALIVE from a peer for a Hold-time period (**by default, 180 seconds**),the router declares that peer dead.
 **UPDATE** messages are used to exchange routes between peers.Finally, **NOTIFICATION** messages are sent when there is a fatal error condition. If a NOTIFICATION message is sent, the BGP peer session is torn down and reset.
 
-As a BGP peer session is forming, it will pass through several states. This process is known as the BGP Finite-State Machine (FSM):
+As a BGP peer session is forming, it will pass through several states. This process is known as the BGP **Finite-State Machine (FSM):**
 * **Idle** – the initial BGP state
 * **Connect** - BGP waits for a TCP connection with the remote peer. If successful, an OPEN message is sent. If unsuccessful, the session is placed in an Active state.
 * **Active** – BGP attempts to initiate a TCP connection with the remote peer. If successful, an OPEN message is sent. If unsuccessful, BGP will wait for a ConnectRetry timer to expire, and place the session back in a Connect State.
